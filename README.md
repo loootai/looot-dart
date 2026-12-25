@@ -6,8 +6,10 @@ The Dart client for the [looot](https://looot.ai) API. looot is one gateway to 3
 providers (email find and verify, company enrichment, SERP data, social profiles, web
 scraping) with one token and one prepaid balance.
 
-Built on `package:http`. The core has no `dart:io`, so it runs on the Dart VM, Flutter mobile
-and desktop, and Flutter web. Dart 3.6 or newer.
+Built on `package:http`. Dart 3.6 or newer. It runs on the Dart VM and on Flutter mobile and
+desktop. The core has no `dart:io`, so it compiles for Flutter web too, but a browser cannot call
+https://api.looot.ai directly: the API sends no CORS headers. On the web, call your own server and
+pass its address as `baseUrl`.
 
 ## Install
 
@@ -21,8 +23,7 @@ Create an API key at [looot.ai](https://looot.ai) (Settings, API keys) and expor
 export LOOOT_TOKEN=...
 ```
 
-On the Dart VM and Flutter mobile and desktop, `Looot()` reads `LOOOT_TOKEN`. Flutter web has no
-environment, so pass `Looot(token: ...)`. Do not put a token in a public web or app bundle:
+On the Dart VM and Flutter mobile and desktop, `Looot()` reads `LOOOT_TOKEN`. Do not put a token in a public web or app bundle:
 call looot from your own server and keep the token there.
 
 ## Quickstart

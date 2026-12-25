@@ -228,6 +228,26 @@ void main() {
       expect(r.requests.single.headers['Authorization'], 'Bearer $fakeToken');
     });
 
+    test('downloadMedia takes a URL under the base URL and refuses other hosts',
+        () async {
+      final r = Recorder([
+        (_) => http.Response.bytes([1], 200)
+      ]);
+      await make(r).downloadMedia('https://api.looot.ai/v1/media/abc');
+      expect(r.requests.single.url.toString(),
+          'https://api.looot.ai/v1/media/abc');
+      for (final bad in [
+        'https://evil.example/x',
+        '//evil.example/x',
+        'https://api.looot.ai.evil.example/x',
+      ]) {
+        await expectLater(
+            make(r).downloadMedia(bad), throwsA(isA<ArgumentError>()),
+            reason: bad);
+      }
+      expect(r.requests, hasLength(1));
+    });
+
     test('iterRuns follows the cursor', () async {
       final r = Recorder([
         (_) => json({
