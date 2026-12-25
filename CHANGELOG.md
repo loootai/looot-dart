@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `downloadMedia` throws an `ArgumentError` for a URL that is not under the base URL. A host that
+  only started with the base URL's text used to pass the check.
+- README: browsers cannot call the API directly, so Flutter web needs its own server in between.
+
 ## 0.1.0
 
 First release. 2026-11-06.

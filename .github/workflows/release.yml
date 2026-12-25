@@ -23,7 +23,10 @@ jobs:
           want="${GITHUB_REF_NAME#v}"
           grep -q "^version: $want\$" pubspec.yaml || { echo "pubspec.yaml version is not $want"; exit 1; }
           grep -q "const String version = '$want'" lib/src/version.dart || { echo "lib/src/version.dart is not $want"; exit 1; }
+      # The same checks as ci.yml, so a tag cannot publish what CI would refuse.
+      - run: bash scripts/leak-scan.sh .
       - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed .
       - run: dart analyze --fatal-infos
       - run: dart test
       - run: dart pub publish --dry-run

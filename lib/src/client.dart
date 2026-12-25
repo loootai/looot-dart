@@ -349,8 +349,17 @@ class Looot {
           body: request));
 
   /// Downloads a file from a run whose `result.media.downloadPath` is set.
+  ///
+  /// Takes a path or a URL under the client's base URL. Any other URL throws an
+  /// [ArgumentError], so the token never goes to another host.
   Future<Uint8List> downloadMedia(String downloadPath) async {
-    final path = downloadPath.startsWith(_baseUrl)
+    final underBase = downloadPath.startsWith('$_baseUrl/');
+    if (!underBase &&
+        downloadPath.contains(RegExp(r'^([A-Za-z][A-Za-z0-9+.-]*:)?//'))) {
+      throw ArgumentError.value(
+          downloadPath, 'downloadPath', 'use a path or a URL under $_baseUrl');
+    }
+    final path = underBase
         ? downloadPath.substring(_baseUrl.length)
         : downloadPath.startsWith('/')
             ? downloadPath
